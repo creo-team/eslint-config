@@ -4,7 +4,7 @@ Audit performed March 2026 during the v3.0.0 overhaul. Covers architecture, rule
 
 ## Strongest Parts
 
-- **Flat config architecture** — correct modern ESLint 9.x setup with `createConfig()` factory
+- **Flat config architecture** — correct modern flat-config setup with `createConfig()` factory
 - **Type-checked linting** — `strictTypeChecked` + `stylisticTypeChecked` catches real bugs
 - **`projectService` option** — clean monorepo support without per-workspace configs
 - **Named constants** — severity levels and naming conventions in [constants.js](../constants.js), no magic strings
@@ -57,10 +57,7 @@ Kept only `@stylistic/lines-around-comment` and `@stylistic/lines-between-class-
 
 ## Future Upgrades
 
-1. **ESLint 10** — when `typescript-eslint` adds support. The `upgrade:all` script already rejects `eslint|@eslint/js` for this reason
-2. **eslint-plugin-import-x** — actively maintained fork of `eslint-plugin-import` with better flat config support. Migration changes rule prefix from `import/` to `import-x/` — breaking for consumers who override import rules. Plan for next major
-3. **eslint-plugin-perfectionist v5** — evaluate when ESLint 10 migration happens
-4. **eslint-plugin-react-hooks** — consider adding as optional for React projects
+Done since v3.0.0: ESLint 10, `eslint-plugin-import-x`, perfectionist 5, TypeScript 7 compiler. Open: `eslint-plugin-react-hooks` as an optional addition for React projects, and the TypeScript 7 linting backend once typescript-eslint's peer range accepts it.
 
 ## Performance
 

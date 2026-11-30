@@ -157,7 +157,6 @@ const tsEslint = {
 	],
 	'no-promise-executor-return': error,
 	'no-restricted-imports': off,
-	'no-unsafe-member-access': off,
 	'object-curly-newline': off,
 	'spaced-comment': [error, always, { block: { balanced: true } }],
 }

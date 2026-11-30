@@ -1,18 +1,42 @@
 'use strict'
 
+const anyEntry = [{ children: [], name: '*' }, { name: '*' }]
+
+/**
+ * Creates a folder entry that allows no children.
+ *
+ * @param {string} name - Folder name.
+ * @returns {object} Folder entry.
+ */
+function createClosedFolder(name) {
+	return { children: [], name }
+}
+
 /**
  * Builds root structure for monorepo with locked-in workspace dirs.
+ *
  * @param {string[]} workspaces - Top-level dirs (e.g. ['nextjs', 'aws/infra', 'shared']).
  * @returns {object} Structure config for createFolderStructure.
  */
 function createMonorepoStructure(workspaces) {
-	const children = [...workspaces.map((w) => ({ children: [], name: w })), { children: [], name: '*' }, { name: '*' }]
-
-	return { structure: children }
+	return { structure: [...workspaces.map(createClosedFolder), ...anyEntry] }
 }
 
 /**
+ * Creates a folder entry that allows any files and one level of children.
+ *
+ * @param {string} name - Folder name.
+ * @returns {object} Folder entry.
+ */
+function createOpenFolder(name) {
+	return { children: [...anyEntry], name }
+}
+
+const openLibraries = ['components', 'lib', 'utils', 'hooks'].map(createOpenFolder)
+
+/**
  * App structure presets for different project types.
+ *
  * @type {Record<string, object | undefined>}
  */
 const appStructurePresets = {
@@ -20,81 +44,52 @@ const appStructurePresets = {
 		structure: [
 			{
 				children: [
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'routes' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'controllers' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'services' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'utils' },
-					{ children: [], name: 'middleware' },
-					{ children: [], name: '*' },
-					{ name: '*' },
+					...['routes', 'controllers', 'services', 'utils'].map(createOpenFolder),
+					createClosedFolder('middleware'),
+					...anyEntry,
 				],
 				name: 'src',
 			},
-			{ children: [], name: '*' },
-			{ name: '*' },
+			...anyEntry,
 		],
 	},
 	nextjs: {
 		structure: [
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'app' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'components' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'lib' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'utils' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'hooks' },
-			{ children: [], name: 'styles' },
-			{ children: [], name: 'public' },
-			{ children: [], name: '*' },
-			{ name: '*' },
+			createOpenFolder('app'),
+			...openLibraries,
+			createClosedFolder('styles'),
+			createClosedFolder('public'),
+			...anyEntry,
 		],
 	},
 	nextjsAppRouter: {
 		structure: [
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'app' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'components' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'lib' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'utils' },
-			{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'hooks' },
-			{ children: [], name: 'settings' },
-			{ children: [], name: 'styles' },
-			{ children: [], name: 'public' },
-			{ children: [], name: '*' },
-			{ name: '*' },
+			createOpenFolder('app'),
+			...openLibraries,
+			createClosedFolder('settings'),
+			createClosedFolder('styles'),
+			createClosedFolder('public'),
+			...anyEntry,
 		],
 	},
 	react: {
 		structure: [
-			{
-				children: [
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'components' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'lib' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'utils' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'hooks' },
-					{ children: [], name: 'styles' },
-					{ children: [], name: '*' },
-					{ name: '*' },
-				],
-				name: 'src',
-			},
-			{ children: [], name: 'public' },
-			{ children: [], name: '*' },
-			{ name: '*' },
+			{ children: [...openLibraries, createClosedFolder('styles'), ...anyEntry], name: 'src' },
+			createClosedFolder('public'),
+			...anyEntry,
 		],
 	},
 	src: {
 		structure: [
 			{
 				children: [
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'components' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'lib' },
-					{ children: [{ children: [], name: '*' }, { name: '*' }], name: 'utils' },
-					{ children: [], name: 'settings' },
-					{ children: [], name: '*' },
-					{ name: '*' },
+					...['components', 'lib', 'utils'].map(createOpenFolder),
+					createClosedFolder('settings'),
+					...anyEntry,
 				],
 				name: 'src',
 			},
-			{ children: [], name: '*' },
-			{ name: '*' },
+			...anyEntry,
 		],
 	},
 }
@@ -147,11 +142,7 @@ function createAppStructure(presetOrDirs) {
 		return preset
 	}
 	if (Array.isArray(presetOrDirs)) {
-		const children = [
-			...presetOrDirs.map((d) => ({ children: [{ children: [], name: '*' }, { name: '*' }], name: d })),
-			{ children: [], name: '*' },
-			{ name: '*' },
-		]
+		const children = [...presetOrDirs.map(createOpenFolder), ...anyEntry]
 
 		return { structure: children }
 	}

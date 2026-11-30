@@ -4,11 +4,11 @@ Architecture and rule philosophy for `@creo-team/eslint-config`.
 
 ## Architecture
 
-**ESLint 9.x flat config**, CommonJS format. Exports a default config and `createConfig(options)` factory.
+**ESLint 10 flat config**, CommonJS format, built with `defineConfig`. Every block this package owns has a `@creo-team/*` name, so the config inspector and error output show where a rule came from. Exports a default config and `createConfig(options)` factory.
 
 ```
 eslint.config.js  ← config entry point, createConfig() factory
-rules.js          ← rule groups (prettier, jsDoc, stylisticTs, tsEslint, commonjsPreventRules)
+rules.js          ← rule groups (the resolved result is generated into [RULES.md](RULES.md)) (prettier, jsDoc, stylisticTs, tsEslint, commonjsPreventRules)
 constants.js      ← severity levels, naming convention presets
 utils.js          ← getTsConfigFile(), debug()
 structure.js      ← optional project-structure enforcement
@@ -23,7 +23,7 @@ structure.js      ← optional project-structure enforcement
 5. **Perfectionist** — alphabetical sorting
 6. **JS/JSX type-check disable** — turn off type-checked rules for plain JS
 7. **Main rules block** — parser, plugins, merged rules, import resolver
-8. **TSX overrides** — relaxed naming-convention and no-unsafe-return for React
+8. **TSX overrides** — `@creo-team/tsx-overrides`: naming-convention and no-unsafe-return relaxed for React
 9. **Config file overrides** — disable naming-convention and sort-objects for `constants.js`, `rules.js`
 
 Later blocks override earlier blocks. The config file override is last so it isn't undone by the main rules block.

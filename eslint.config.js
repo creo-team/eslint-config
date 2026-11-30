@@ -53,6 +53,7 @@ function createConfig(options = {}) {
 					files: ['**'],
 					ignores: ['projectStructure.cache.json'],
 					languageOptions: { parser: projectStructureParser },
+					name: '@creo-team/project-structure',
 					plugins: { 'project-structure': projectStructurePlugin },
 					rules: {
 						'project-structure/folder-structure': ['error', createFolderStructure(folderConfig)],
@@ -67,7 +68,7 @@ function createConfig(options = {}) {
 	}
 
 	const configBlocks = [
-		{ ignores },
+		{ ignores, name: '@creo-team/ignores' },
 		...(projectStructureBlock ? [projectStructureBlock] : []),
 		eslint.configs.recommended,
 		...tsEslint.configs.recommendedTypeChecked,
@@ -77,6 +78,7 @@ function createConfig(options = {}) {
 		{
 			files: ['*.js', '*.jsx'],
 			...tsEslint.configs.disableTypeChecked,
+			name: '@creo-team/js-without-type-checking',
 		},
 		{
 			languageOptions: {
@@ -89,6 +91,7 @@ function createConfig(options = {}) {
 				parser: tsEslint.parser,
 				parserOptions,
 			},
+			name: '@creo-team/rules',
 			plugins: {
 				'@stylistic': pluginStylistic,
 				'import-x': pluginImport,
@@ -102,18 +105,15 @@ function createConfig(options = {}) {
 		},
 		{
 			files: ['**/*.tsx'],
-			languageOptions: {
-				parser: tsEslint.parser,
-				parserOptions,
-			},
+			name: '@creo-team/tsx-overrides',
 			rules: {
-				...rules,
 				'@typescript-eslint/naming-convention': ['error', ...namingConvention.default],
 				'@typescript-eslint/no-unsafe-return': off,
 			},
 		},
 		{
 			files: ['constants.js', 'rules.js'],
+			name: '@creo-team/config-file-overrides',
 			rules: {
 				'@typescript-eslint/naming-convention': off,
 				'perfectionist/sort-objects': off,
