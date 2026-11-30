@@ -203,4 +203,4 @@ Rules that differ for `.tsx` files are under the `tsx` key in [rules.json](rules
 | `no-console` | `[{}]` |
 | `no-magic-numbers` | `[{"detectObjects":false,"enforceConst":true,"ignore":[0,1,-1],"ignoreArrayIndexes":true,"ignoreDefaultValues":true,"ignoreClassFieldInitialValues":false,"ignoreEnums":false,"ignoreNumericLiteralTypes":false,"ignoreReadonlyClassProperties":false,"ignoreTypeIndexes":false}]` |
 
-Disabled: 54 rules, listed in [rules.json](rules.json).
+Disabled: 53 rules, listed in [rules.json](rules.json).

@@ -1067,10 +1067,6 @@
       "options": [],
       "severity": "error"
     },
-    "no-unsafe-member-access": {
-      "options": [],
-      "severity": "off"
-    },
     "no-unsafe-negation": {
       "options": [
         {
