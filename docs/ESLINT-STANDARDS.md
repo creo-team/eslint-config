@@ -21,12 +21,12 @@ structure.js      ← optional project-structure enforcement
 3. **ESLint recommended** — base JS rules
 4. **TypeScript ESLint** — `recommendedTypeChecked`, `stylisticTypeChecked`, `strictTypeChecked`
 5. **Perfectionist** — alphabetical sorting
-6. **JS/JSX type-check disable** — turn off type-checked rules for plain JS
-7. **Main rules block** — parser, plugins, merged rules, import resolver
+6. **Main rules block** — parser, plugins, merged rules, import resolver
+7. **JS type-check disable** — `**/*.{js,jsx,cjs,mjs}`: no parser project and no type-checked rules for plain JS
 8. **TSX overrides** — `@creo-team/tsx-overrides`: naming-convention and no-unsafe-return relaxed for React
 9. **Config file overrides** — disable naming-convention and sort-objects for `constants.js`, `rules.js`
 
-Later blocks override earlier blocks. The config file override is last so it isn't undone by the main rules block.
+Later blocks override earlier blocks. The JS type-check disable and the config file override come after the main rules block so it doesn't undo them.
 
 ## Rule Philosophy
 

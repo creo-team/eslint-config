@@ -26,19 +26,19 @@ Two TypeScripts are installed side by side ([why](CLAUDE.md#package-update-polic
 
 ## What gets published
 
-Only `dist/` (compiled entry points, `.d.ts`/`.d.mts` declarations, and source maps) plus `package.json`, `README.md`, and `LICENSE`. Tests, examples, source, and configs are not published. See `files` in `package.json`.
+`dist/` (compiled entry points, `.d.ts`/`.d.mts` declarations, and source maps), the rule catalog (`docs/RULES.md`, `docs/rules.json`) and `llms.txt`, plus `package.json`, `README.md`, and `LICENSE`. Tests, examples, source, and configs are not published. See `files` in `package.json`.
 
 ## Release
 
 Trunk-based. Bump `version` in `package.json`, push `main`.
 
-**Flow:** Push to main → `github-release.yaml` creates tag + GitHub Release (using `GH_PAT`) → `release: created` triggers `npm-publish.yaml` → publishes to npm.
+**Flow:** Push to main → the Release workflow (`github-release.yaml`) creates the tag and GitHub Release for the `package.json` version (using `GH_TOKEN_RELEASES`) → `release: published` triggers the Publish workflow (`npm-publish.yaml`) → `npm publish`, whose `prepublishOnly` runs `npm test`, the build and `test:types` first.
 
 **Auth:** OIDC Trusted Publishing. Configure workflow filename `npm-publish.yaml` at npmjs.com → Package → Access → Trusted Publisher. No npm token needed.
 
-**GH_PAT:** Required repo secret. The Release workflow uses `GH_PAT` so release events trigger Publish (events from `GITHUB_TOKEN` don't trigger other workflows). Create a PAT with `repo` scope → Repo → Settings → Secrets → New repository secret.
+**GH_TOKEN_RELEASES:** Required repo secret. The Release workflow uses it so release events trigger Publish (events from `GITHUB_TOKEN` don't trigger other workflows). Create a PAT with `repo` scope → Repo → Settings → Secrets → New repository secret.
 
-**Dry runs:** Run `GitHub Release` or `npm Publish` manually from Actions with workflow_dispatch for preview.
+**Dry runs:** Only Release has one: run it manually from Actions with `dry-run` checked to preview the tag and notes. Publish has no dry run: a manual dispatch publishes the given tag to npm for real.
 
 ## Verification before submit
 

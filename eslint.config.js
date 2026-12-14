@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-
 const eslint = require('@eslint/js')
 const { defineConfig } = require('eslint/config')
 const pluginStylistic = require('@stylistic/eslint-plugin')
@@ -76,11 +74,6 @@ function createConfig(options = {}) {
 		...tsEslint.configs.strictTypeChecked,
 		perfectionist.configs['recommended-alphabetical'],
 		{
-			files: ['*.js', '*.jsx'],
-			...tsEslint.configs.disableTypeChecked,
-			name: '@creo-team/js-without-type-checking',
-		},
-		{
 			languageOptions: {
 				globals: {
 					console: 'readonly',
@@ -102,6 +95,13 @@ function createConfig(options = {}) {
 			settings: {
 				'import-x/resolver-next': [createTypeScriptImportResolver()],
 			},
+		},
+
+		// After the main rules block, which would otherwise switch the parser project and type-aware rules back on.
+		{
+			files: ['**/*.{js,jsx,cjs,mjs}'],
+			...tsEslint.configs.disableTypeChecked,
+			name: '@creo-team/js-without-type-checking',
 		},
 		{
 			files: ['**/*.tsx'],
